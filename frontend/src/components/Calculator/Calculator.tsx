@@ -1,5 +1,6 @@
 import { useEffect, useState, useEffectEvent, useRef } from "react";
 import { calculateExpression } from "../../services/calculatorService";
+import CalculatorButton from "../CalculatorButton/CalculatorButton";
 
 function Calculator() {
     const [expression, setExpression] = useState("");
@@ -18,7 +19,7 @@ function Calculator() {
     }
 
     function handleClear() {
-        if(isCalculatingRef.current){
+        if (isCalculatingRef.current) {
             return;
         }
 
@@ -27,7 +28,7 @@ function Calculator() {
     }
 
     function handleBackspace() {
-        if (isCalculatingRef.current){
+        if (isCalculatingRef.current) {
             return;
         }
 
@@ -38,18 +39,18 @@ function Calculator() {
     const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
         const key = event.key;
 
-            if ("0123456789+-*/.()^".includes(key) && key.length == 1) {
-                handleButtonClick(key);
-            } else if (key == "Backspace") {
-                event.preventDefault();
-                handleBackspace();
-            } else if (key == "Escape") {
-                event.preventDefault();
-                handleClear();
-            } else if (key == "Enter") {
-                event.preventDefault();
-                handleCalculate();
-            }
+        if ("0123456789+-*/.()^".includes(key) && key.length == 1) {
+            handleButtonClick(key);
+        } else if (key == "Backspace") {
+            event.preventDefault();
+            handleBackspace();
+        } else if (key == "Escape") {
+            event.preventDefault();
+            handleClear();
+        } else if (key == "Enter") {
+            event.preventDefault();
+            handleCalculate();
+        }
     });
 
     useEffect(() => {
@@ -86,12 +87,12 @@ function Calculator() {
             setExpression(String(result));
 
         } catch (error) {
-            if (error instanceof Error){
+            if (error instanceof Error) {
                 setError(error.message);
             } else {
                 setError("An unexpected error occurred.");
             }
-            
+
 
         } finally {
             clearTimeout(loadingTimer);
@@ -114,45 +115,46 @@ function Calculator() {
             {error && <p>{error}</p>}
 
             <div className="calculator-buttons">
-                <button onClick={() => handleButtonClick("7")}>7</button>
-                <button onClick={() => handleButtonClick("8")}>8</button>
-                <button onClick={() => handleButtonClick("9")}>9</button>
-                <button onClick={() => handleButtonClick("/")}>/</button>
+                <CalculatorButton label="7" onClick={() => handleButtonClick("7")} />
+                <CalculatorButton label="8" onClick={() => handleButtonClick("8")} />
+                <CalculatorButton label="9" onClick={() => handleButtonClick("9")} />
+                <CalculatorButton label="/" variant="operator" onClick={() => handleButtonClick("/")} />
 
-                <button onClick={() => handleButtonClick("4")}>4</button>
-                <button onClick={() => handleButtonClick("5")}>5</button>
-                <button onClick={() => handleButtonClick("6")}>6</button>
-                <button onClick={() => handleButtonClick("*")}>*</button>
+                <CalculatorButton label="4" onClick={() => handleButtonClick("4")} />
+                <CalculatorButton label="5" onClick={() => handleButtonClick("5")} />
+                <CalculatorButton label="6" onClick={() => handleButtonClick("6")} />
+                <CalculatorButton label="*" variant="operator" onClick={() => handleButtonClick("*")} />
 
-                <button onClick={() => handleButtonClick("1")}>1</button>
-                <button onClick={() => handleButtonClick("2")}>2</button>
-                <button onClick={() => handleButtonClick("3")}>3</button>
-                <button onClick={() => handleButtonClick("-")}>-</button>
+                <CalculatorButton label="1" onClick={() => handleButtonClick("1")} />
+                <CalculatorButton label="2" onClick={() => handleButtonClick("2")} />
+                <CalculatorButton label="3" onClick={() => handleButtonClick("3")} />
+                <CalculatorButton label="-" variant="operator" onClick={() => handleButtonClick("-")} />
 
-                <button onClick={() => handleButtonClick("0")}>0</button>
-                <button onClick={() => handleButtonClick(".")}>.</button>
-                <button onClick={() => handleButtonClick("(")}>(</button>
-                <button onClick={() => handleButtonClick(")")}>)</button>
-                <button onClick={() => handleButtonClick("+")}>+</button>
-                <button onClick={() => handleButtonClick("^")}>xʸ</button>
+                <CalculatorButton label="0" onClick={() => handleButtonClick("0")} />
+                <CalculatorButton label="." onClick={() => handleButtonClick(".")} />
+                <CalculatorButton label="(" onClick={() => handleButtonClick("(")} />
+                <CalculatorButton label=")" onClick={() => handleButtonClick(")")} />
+                <CalculatorButton label="+" variant="operator" onClick={() => handleButtonClick("+")} />
+                <CalculatorButton label="xʸ" variant="operator" onClick={() => handleButtonClick("^")} />
 
-                <button onClick={() => handleButtonClick("sqrt(")}>√x</button>
+                <CalculatorButton label="√x" variant="scientific" onClick={() => handleButtonClick("sqrt(")} />
 
-                <button onClick={() => handleButtonClick("sin(")}>sin</button>
-                <button onClick={() => handleButtonClick("cos(")}>cos</button>
-                <button onClick={() => handleButtonClick("tan(")}>tan</button>
+                <CalculatorButton label="sin" variant="scientific" onClick={() => handleButtonClick("sin(")} />
+                <CalculatorButton label="cos" variant="scientific" onClick={() => handleButtonClick("cos(")} />
+                <CalculatorButton label="tan" variant="scientific" onClick={() => handleButtonClick("tan(")} />
 
-                <button onClick={() => handleButtonClick("log(")}>log</button>
-                <button onClick={() => handleButtonClick("ln(")}>ln</button>
+                <CalculatorButton label="log" variant="scientific" onClick={() => handleButtonClick("log(")} />
+                <CalculatorButton label="ln" variant="scientific" onClick={() => handleButtonClick("ln(")} />
 
-                <button onClick={() => handleButtonClick("pi")}>π</button>
-                <button onClick={() => handleButtonClick("e")}>e</button>
+                <CalculatorButton label="π" variant="scientific" onClick={() => handleButtonClick("pi")} />
+                <CalculatorButton label="e" variant="scientific" onClick={() => handleButtonClick("e")} />
 
-                <button onClick={handleClear}>C</button>
-                <button onClick={handleBackspace}>⌫</button>
-                <button onClick={handleCalculate} disabled={isLoading}>=</button>
-
+                <CalculatorButton label="C" variant="action" onClick={handleClear} />
+                <CalculatorButton label="⌫" variant="action" onClick={handleBackspace} />
+                <CalculatorButton label="=" variant="action" onClick={handleCalculate} disabled={isLoading} />
             </div>
+
+
         </div>
 
     );
