@@ -1,4 +1,5 @@
 import { useEffect, useState, useEffectEvent, useRef } from "react";
+import { calculateExpression } from "./services/calculatorService";
 
 function App() {
     const [expression, setExpression] = useState("");
@@ -80,39 +81,17 @@ function App() {
         try {
             setError("");
 
-            const response = await fetch("http://localhost:8000/calculate", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({ expression: expression })
-            });
+            const result = await calculateExpression(expression);
 
-            if (response.status == 400) {
-                setError("Invalid Expression");
-                return;
+            setExpression(String(result));
+
+        } catch (error) {
+            if (error instanceof Error){
+                setError(error.message);
+            } else {
+                setError("An unexpected error occurred.");
             }
-
-            if (response.status == 422) {
-                setError("Invalid request data");
-                return;
-            }
-
-            if (response.status == 500) {
-                setError("Internal server error");
-                return;
-            }
-
-            if (!response.ok) {
-                setError("Calculation failed. Please try again.");
-                return;
-            }
-
-            const data = await response.json();
-            setExpression(String(data.result));
-
-        } catch {
-            setError("Cannot connect to calculator server.");
+            
 
         } finally {
             clearTimeout(loadingTimer);
@@ -158,7 +137,7 @@ function App() {
                 <button onClick={() => handleButtonClick("^")}>xʸ</button>
 
                 <button onClick={() => handleButtonClick("sqrt(")}>√x</button>
-                
+
                 <button onClick={() => handleButtonClick("sin(")}>sin</button>
                 <button onClick={() => handleButtonClick("cos(")}>cos</button>
                 <button onClick={() => handleButtonClick("tan(")}>tan</button>
