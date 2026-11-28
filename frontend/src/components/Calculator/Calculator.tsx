@@ -1,6 +1,7 @@
 import { useEffect, useState, useEffectEvent, useRef } from "react";
 import { calculateExpression } from "../../services/calculatorService";
 import CalculatorButton from "../CalculatorButton/CalculatorButton";
+import CalculatorDisplay from "../CalculatorDisplay/CalculatorDisplay";
 
 function Calculator() {
     const [expression, setExpression] = useState("");
@@ -107,12 +108,11 @@ function Calculator() {
         <div>
             <h1>Scientific Calculator</h1>
 
-            <div className="calculator-display">
-                {expression || "0"}
-            </div>
-
-            {showLoading && <p>Calculating...</p>}
-            {error && <p>{error}</p>}
+            <CalculatorDisplay
+                expression={expression}
+                error={error}
+                showLoading={showLoading}
+            />
 
             <div className="calculator-buttons">
                 <CalculatorButton label="7" onClick={() => handleButtonClick("7")} />
