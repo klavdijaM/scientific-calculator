@@ -2,6 +2,7 @@ import { useEffect, useState, useEffectEvent, useRef } from "react";
 import { calculateExpression } from "../../services/calculatorService";
 import CalculatorDisplay from "../CalculatorDisplay/CalculatorDisplay";
 import CalculatorKeypad from "../CalculatorKeypad/CalculatorKeypad";
+import type { CalculationHistoryEntry } from "../../types/calculator";
 
 function Calculator() {
     const [expression, setExpression] = useState("");
@@ -9,6 +10,7 @@ function Calculator() {
     const [isLoading, setIsLoading] = useState(false);
     const [showLoading, setShowLoading] = useState(false);
     const isCalculatingRef = useRef(false);
+    const [history, setHistory] = useState<CalculationHistoryEntry[]>([]);
 
     function handleButtonClick(value: string) {
         if (isCalculatingRef.current) {
@@ -72,6 +74,10 @@ function Calculator() {
             return;
         }
 
+        if (expression.trim() === "") {
+            return;
+        }
+
         isCalculatingRef.current = true;
         setIsLoading(true);
         setShowLoading(false);
@@ -83,9 +89,19 @@ function Calculator() {
         try {
             setError("");
 
+
             const result = await calculateExpression(expression);
 
+            setHistory(previousHistory => [
+                {
+                    expression: expression,
+                    result: result
+                },
+                ...previousHistory
+            ]);
+
             setExpression(String(result));
+
 
         } catch (error) {
             if (error instanceof Error) {
@@ -121,6 +137,8 @@ function Calculator() {
                 onCalculate={handleCalculate}
                 isLoading={isLoading}
             />
+
+            <pre>{JSON.stringify(history, null, 2)}</pre>
 
 
         </div>

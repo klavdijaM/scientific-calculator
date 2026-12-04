@@ -6,3 +6,7 @@ export type CalculationResponse = {
     result: number;
 };
 
+export type CalculationHistoryEntry = {
+    expression: string;
+    result: number;
+};
