@@ -3,6 +3,7 @@ import { calculateExpression } from "../../services/calculatorService";
 import CalculatorDisplay from "../CalculatorDisplay/CalculatorDisplay";
 import CalculatorKeypad from "../CalculatorKeypad/CalculatorKeypad";
 import type { CalculationHistoryEntry } from "../../types/calculator";
+import CalculatorHistory from "../CalculatorHistory/CalculatorHistory";
 
 function Calculator() {
     const [expression, setExpression] = useState("");
@@ -138,7 +139,7 @@ function Calculator() {
                 isLoading={isLoading}
             />
 
-            <pre>{JSON.stringify(history, null, 2)}</pre>
+            <CalculatorHistory history={history}/>
 
 
         </div>
