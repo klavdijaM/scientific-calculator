@@ -129,6 +129,10 @@ function Calculator() {
         setError("");
     }
 
+    function handleClearHistory(){
+        setHistory([]);
+    }
+
     return (
         <div>
             <h1>Scientific Calculator</h1>
@@ -150,6 +154,7 @@ function Calculator() {
             <CalculatorHistory
                 history={history}
                 onSelect={handleHistorySelect}
+                onClear={handleClearHistory}
             />
 
 

@@ -3,12 +3,17 @@ import type { CalculationHistoryEntry } from "../../types/calculator";
 type CalculatorHistoryProps = {
     history: CalculationHistoryEntry[];
     onSelect: (expression: string) => void;
+    onClear: () => void;
 };
 
-function CalculatorHistory({ history, onSelect }: CalculatorHistoryProps) {
+function CalculatorHistory({ history, onSelect, onClear }: CalculatorHistoryProps) {
     return (
         <section className="calculator-history">
             <h2>History</h2>
+
+            <button type="button" onClick={onClear} disabled={history.length === 0}>
+                Clear History
+            </button>
 
             {history.length === 0 ? (
                 <p>No calculations yet.</p>
@@ -20,6 +25,7 @@ function CalculatorHistory({ history, onSelect }: CalculatorHistoryProps) {
                                 <span>{entry.expression}</span>
                                 <span> = {entry.result}</span>
                             </button>
+
 
                         </li>
                     ))}
