@@ -7,6 +7,7 @@ export type CalculationResponse = {
 };
 
 export type CalculationHistoryEntry = {
+    id: string;
     expression: string;
     result: number;
 };

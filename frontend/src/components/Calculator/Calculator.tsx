@@ -95,6 +95,7 @@ function Calculator() {
 
             setHistory(previousHistory => [
                 {
+                    id: crypto.randomUUID(),
                     expression: expression,
                     result: result
                 },
@@ -121,6 +122,13 @@ function Calculator() {
 
     }
 
+    function handleHistorySelect(selectedExpression: string) {
+        if (isCalculatingRef.current) return;
+
+        setExpression(selectedExpression);
+        setError("");
+    }
+
     return (
         <div>
             <h1>Scientific Calculator</h1>
@@ -139,7 +147,10 @@ function Calculator() {
                 isLoading={isLoading}
             />
 
-            <CalculatorHistory history={history}/>
+            <CalculatorHistory
+                history={history}
+                onSelect={handleHistorySelect}
+            />
 
 
         </div>

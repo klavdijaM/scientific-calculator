@@ -2,9 +2,10 @@ import type { CalculationHistoryEntry } from "../../types/calculator";
 
 type CalculatorHistoryProps = {
     history: CalculationHistoryEntry[];
+    onSelect: (expression: string) => void;
 };
 
-function CalculatorHistory({ history }: CalculatorHistoryProps) {
+function CalculatorHistory({ history, onSelect }: CalculatorHistoryProps) {
     return (
         <section className="calculator-history">
             <h2>History</h2>
@@ -13,10 +14,13 @@ function CalculatorHistory({ history }: CalculatorHistoryProps) {
                 <p>No calculations yet.</p>
             ) : (
                 <ul className="calculator-history-list">
-                    {history.map((entry, index) => (
-                        <li key={index} className="calculator-history-entry">
-                            <span>{entry.expression}</span>
-                            <span> = {entry.result}</span>
+                    {history.map((entry) => (
+                        <li key={entry.id} className="calculator-history-entry">
+                            <button type="button" onClick={() => onSelect(entry.expression)}>
+                                <span>{entry.expression}</span>
+                                <span> = {entry.result}</span>
+                            </button>
+
                         </li>
                     ))}
                 </ul>
