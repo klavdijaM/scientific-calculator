@@ -1,15 +1,19 @@
 from fastapi import APIRouter
 from fastapi import HTTPException
 
-from api.schemas import CalculationRequest, CalculationResponse
+from api.schemas import CalculationRequest, CalculationResponse, CalculationHistoryEntry
 from services.calculator_service import calculate_expression
-from services.history_service import add_calculation_to_history
+from services.history_service import add_calculation_to_history, retrieve_calculation_history
 
 router = APIRouter()
 
 @router.get("/hello")
 def hello():
     return {"message": "Hello from fastAPI"}
+
+@router.get("/history", response_model=list[CalculationHistoryEntry])
+def get_history():
+    return retrieve_calculation_history()
 
 @router.post("/calculate", response_model=CalculationResponse)
 def calculate(request: CalculationRequest) -> CalculationResponse:

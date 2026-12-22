@@ -5,3 +5,9 @@ class CalculationRequest(BaseModel):
 
 class CalculationResponse(BaseModel):
     result: float
+    
+class CalculationHistoryEntry(BaseModel):
+    id: int
+    expression: str
+    result: float
+

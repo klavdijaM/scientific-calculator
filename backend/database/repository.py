@@ -12,3 +12,18 @@ def save_calculation(expression: str, result: float):
                 (expression, result)
 
             )
+
+def get_calculation_history():
+    with closing(get_connection()) as connection:
+        rows = connection.execute(
+            """
+            SELECT id, expression, result
+            FROM calculation_history
+            ORDER BY id DESC
+            """
+        ).fetchall()
+        
+        return [dict(row) for row in rows]
+    
+        
+        
