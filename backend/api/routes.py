@@ -5,6 +5,7 @@ from api.schemas import CalculationRequest, CalculationResponse
 from engine.parser import Parser
 from engine.tokenizer import Tokenizer
 from engine.evaluator import Evaluator 
+from services.history_service import add_calculation_to_history
 
 router = APIRouter()
 
@@ -29,6 +30,8 @@ def calculate(request: CalculationRequest) -> CalculationResponse:
         tokens = tokenizer.tokenize(request.expression)
         ast = parser.parse(tokens)
         result = evaluator.evaluate(ast)
+        
+        add_calculation_to_history(request.expression, result)
 
         return CalculationResponse(result=result)
 
