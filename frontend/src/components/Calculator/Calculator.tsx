@@ -1,5 +1,5 @@
 import { useEffect, useState, useEffectEvent, useRef } from "react";
-import { calculateExpression } from "../../services/calculatorService";
+import { calculateExpression, fetchCalculationHistory } from "../../services/calculatorService";
 import CalculatorDisplay from "../CalculatorDisplay/CalculatorDisplay";
 import CalculatorKeypad from "../CalculatorKeypad/CalculatorKeypad";
 import type { CalculationHistoryEntry } from "../../types/calculator";
@@ -12,6 +12,20 @@ function Calculator() {
     const [showLoading, setShowLoading] = useState(false);
     const isCalculatingRef = useRef(false);
     const [history, setHistory] = useState<CalculationHistoryEntry[]>([]);
+
+    useEffect(() => {
+        async function loadHistory() {
+            try {
+                const savedHistory = await fetchCalculationHistory();
+                setHistory(savedHistory);
+            } catch (error) {
+                console.error("Failed to load calculation history:", error);
+            }
+        }
+
+        void loadHistory();
+
+    }, [])
 
     function handleButtonClick(value: string) {
         if (isCalculatingRef.current) {
@@ -93,16 +107,14 @@ function Calculator() {
 
             const result = await calculateExpression(expression);
 
-            setHistory(previousHistory => [
-                {
-                    id: crypto.randomUUID(),
-                    expression: expression,
-                    result: result
-                },
-                ...previousHistory
-            ]);
-
             setExpression(String(result));
+
+            try {
+                const savedHistory = await fetchCalculationHistory();
+                setHistory(savedHistory);
+            } catch (historyError) {
+                console.error("Failed to refresh calculation history:", historyError);
+            }
 
 
         } catch (error) {
@@ -129,7 +141,7 @@ function Calculator() {
         setError("");
     }
 
-    function handleClearHistory(){
+    function handleClearHistory() {
         setHistory([]);
     }
 

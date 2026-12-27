@@ -1,7 +1,18 @@
 import type {
     CalculationRequest,
-    CalculationResponse
+    CalculationResponse,
+    CalculationHistoryEntry
 } from "../types/calculator";
+
+export async function fetchCalculationHistory(): Promise<CalculationHistoryEntry[]>{
+    const response = await fetch("http://localhost:8000/history")
+
+    if (!response.ok) {
+        throw new Error("Failed to load calculation history.");
+    }
+
+    return await response.json();
+}
 
 export async function calculateExpression(
     expression: string
