@@ -1,5 +1,5 @@
 import { useEffect, useState, useEffectEvent, useRef } from "react";
-import { calculateExpression, fetchCalculationHistory } from "../../services/calculatorService";
+import { calculateExpression, fetchCalculationHistory, clearCalculationHistory } from "../../services/calculatorService";
 import CalculatorDisplay from "../CalculatorDisplay/CalculatorDisplay";
 import CalculatorKeypad from "../CalculatorKeypad/CalculatorKeypad";
 import type { CalculationHistoryEntry } from "../../types/calculator";
@@ -141,8 +141,13 @@ function Calculator() {
         setError("");
     }
 
-    function handleClearHistory() {
-        setHistory([]);
+    async function handleClearHistory() {
+        try {
+            await clearCalculationHistory();
+            setHistory([]);
+        } catch (error) {
+            console.error("Failed to clear calculation history", error);
+        }
     }
 
     return (

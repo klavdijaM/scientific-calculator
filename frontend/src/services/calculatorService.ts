@@ -14,6 +14,16 @@ export async function fetchCalculationHistory(): Promise<CalculationHistoryEntry
     return await response.json();
 }
 
+export async function clearCalculationHistory(): Promise<void> {
+    const response = await fetch("http://localhost:8000/history", {
+        method: "DELETE"
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to clear calculation history.");
+    }
+}
+
 export async function calculateExpression(
     expression: string
 ): Promise<number> {
