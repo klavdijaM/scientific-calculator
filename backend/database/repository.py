@@ -24,6 +24,10 @@ def get_calculation_history():
         ).fetchall()
         
         return [dict(row) for row in rows]
-    
+
+def delete_calculation_history():
+    with closing(get_connection()) as connection:  
+        with connection:
+            connection.execute("DELETE FROM calculation_history")  
         
         

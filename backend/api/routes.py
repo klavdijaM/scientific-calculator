@@ -3,7 +3,7 @@ from fastapi import HTTPException
 
 from api.schemas import CalculationRequest, CalculationResponse, CalculationHistoryEntry
 from services.calculator_service import calculate_expression
-from services.history_service import add_calculation_to_history, retrieve_calculation_history
+from services.history_service import add_calculation_to_history, retrieve_calculation_history, clear_calculation_history
 
 router = APIRouter()
 
@@ -36,3 +36,7 @@ def calculate(request: CalculationRequest) -> CalculationResponse:
 
     except ZeroDivisionError:
         raise HTTPException(status_code=400, detail="Division by zero is not allowed.")
+
+@router.delete("/history", status_code=204)
+def delete_history():
+    clear_calculation_history()
